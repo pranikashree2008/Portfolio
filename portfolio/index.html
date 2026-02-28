@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pranika Shree .C — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #07080F;
+      --surface: #0D0F1E;
+      --pink: #FF2D7A;
+      --cyan: #00E5C0;
+      --violet: #7B5EA7;
+      --white: #F0EEF8;
+      --muted: #6B6882;
+      --border: rgba(240,238,248,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Instrument Serif', serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(123,94,167,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(123,94,167,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 22px 60px;
+      background: rgba(7,8,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 36px;
+    }
+
+    nav ul a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover { color: var(--cyan); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+
+    .orb1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,45,122,0.2) 0%, transparent 70%);
+      top: -120px; right: -80px;
+      animation: f1 8s ease-in-out infinite;
+    }
+
+    .orb2 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(0,229,192,0.13) 0%, transparent 70%);
+      bottom: -80px; left: 15%;
+      animation: f2 11s ease-in-out infinite;
+    }
+
+    @keyframes f1 {
+      0%, 100% { transform: translate(0, 0); }
+      50%       { transform: translate(-30px, 40px); }
+    }
+
+    @keyframes f2 {
+      0%, 100% { transform: translate(0, 0); }
+      50%       { transform: translate(30px, -30px); }
+    }
+
+    .hero-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--cyan);
+      box-shadow: 0 0 20px rgba(0,229,192,0.5);
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(54px, 8vw, 108px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin-bottom: 32px;
+    }
+
+    h1 .outline {
+      display: block;
+      -webkit-text-stroke: 1.5px var(--pink);
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255,45,122,0.4));
+    }
+
+    .hero-desc {
+      max-width: 520px;
+      font-size: 20px;
+      color: rgba(240,238,248,0.55);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 0;
+    }
+
+    .hero-desc strong {
+      color: var(--white);
+      font-style: normal;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 100px 60px;
+      position: relative;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 80px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(32px, 4vw, 52px);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 56px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+    }
+
+    .avatar {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 20px;
+      box-shadow: 0 0 40px rgba(255,45,122,0.3);
+    }
+
+    .ac-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ac-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 0.1em;
+    }
+
+    .ac-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .mk { color: var(--muted); min-width: 80px; }
+    .mv { color: var(--white); }
+
+    .about-text p {
+      font-size: 19px;
+      line-height: 1.8;
+      color: rgba(240,238,248,0.7);
+      margin-bottom: 20px;
+    }
+
+    .about-text p strong { color: var(--white); }
+    .about-text p em { color: var(--cyan); font-style: italic; }
+
+    .hl-box {
+      background: rgba(255,45,122,0.06);
+      border-left: 3px solid var(--pink);
+      padding: 20px 24px;
+      margin-top: 24px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: rgba(240,238,248,0.65);
+      font-style: italic;
+    }
+
+    .hl-box strong { color: var(--pink); font-style: normal; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .sc {
+      background: var(--bg);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .sc:hover { background: #0e0f1f; }
+
+    .sc::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .sc:hover::after { transform: scaleX(1); }
+
+    .sc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .sc-ico { font-size: 34px; margin-bottom: 14px; display: block; }
+
+    .sc-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .sc-detail {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .skill-bar {
+      height: 3px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.1s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .skill-fill.go { transform: scaleX(1); }
+
+    /* ── PROJECTS ── */
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 24px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .proj-card:hover {
+      border-color: var(--pink);
+      transform: translateY(-4px);
+      box-shadow: 0 0 40px rgba(255,45,122,0.15);
+    }
+
+    .proj-card-featured {
+      background: linear-gradient(135deg, #0D0F1E 60%, rgba(255,45,122,0.06));
+      border: 1px solid rgba(255,45,122,0.2);
+    }
+
+    .proj-header {
+      padding: 32px 36px 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .proj-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      background: rgba(255,45,122,0.12);
+      color: var(--pink);
+      border: 1px solid rgba(255,45,122,0.25);
+      white-space: nowrap;
+    }
+
+    .proj-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .proj-icon-cyan {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+    }
+
+    .mock-screen {
+      margin: 16px 36px 0;
+      background: #0a0b14;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .ml { display: flex; gap: 10px; }
+    .mp { color: var(--cyan); }
+    .mt { color: rgba(240,238,248,0.55); }
+
+    .mcursor {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--pink);
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .proj-body { padding: 24px 36px 36px; }
+
+    .proj-tl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .proj-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .proj-desc {
+      font-size: 17px;
+      color: rgba(240,238,248,0.6);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .proj-feats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pf {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: rgba(240,238,248,0.55);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pf::before { content: '▸'; color: var(--cyan); }
+
+    .p-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .p-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .proj-card:hover .p-tag {
+      border-color: rgba(0,229,192,0.3);
+      color: var(--cyan);
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--surface); }
+
+    .c-big {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .c-big em {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      color: var(--cyan);
+      font-style: italic;
+    }
+
+    .c-sub {
+      font-size: 17px;
+      color: rgba(240,238,248,0.5);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .c-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .cl {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 24px;
+      background: var(--bg);
+      text-decoration: none;
+      color: var(--white);
+      transition: background 0.3s, padding-left 0.3s;
+    }
+
+    .cl:hover { background: #0d0e1a; padding-left: 36px; }
+
+    .cl-icon {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .cl:hover .cl-icon {
+      border-color: var(--pink);
+      background: rgba(255,45,122,0.1);
+    }
+
+    .cl-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cl-val { font-size: 15px; color: var(--white); }
+
+    .cl-arr {
+      margin-left: auto;
+      color: var(--muted);
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .cl:hover .cl-arr { color: var(--pink); transform: translateX(4px); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+    }
+
+    footer p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    footer p span { color: var(--pink); }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94),
+                  transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav { padding: 18px 24px; }
+      nav ul { gap: 20px; }
+      section, #hero { padding: 80px 24px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 52px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    @media (max-width: 520px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="hero-tag">CSE Student &middot; Problem Solver &middot; Builder</div>
+    <h1>
+      Pranika Shree
+      <em class="outline">C.</em>
+    </h1>
+    <p class="hero-desc">
+      <strong>Passionate about solving real-world problems</strong> through clean code,
+      thoughtful interfaces, and impactful projects &mdash; one line at a time.
+    </p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-label">About Me</div>
+    <div class="about-grid reveal">
+
+      <div class="about-card">
+        <div class="avatar">P</div>
+        <div class="ac-name">Pranika Shree .C</div>
+        <div class="ac-role">CSE Student &middot; Frontend Developer</div>
+        <div class="ac-divider"></div>
+        <div class="meta-row"><span class="mk">Degree</span><span class="mv">B.E. CSE</span></div>
+        <div class="meta-row"><span class="mk">Focus</span><span class="mv">Real-World Projects</span></div>
+        <div class="meta-row"><span class="mk">Passion</span><span class="mv">Problem Solving</span></div>
+        <div class="meta-row"><span class="mk">Project</span><span class="mv">MockMate (AI)</span></div>
+      </div>
+
+      <div class="about-text">
+        <h2>Building things that<br>actually <em style="color:var(--pink); font-style:italic;">matter.</em></h2>
+        <p>
+          Hi! I'm <strong>Pranika Shree .C</strong>, a Computer Science student with a genuine
+          passion for <em>solving problems</em> that matter in the real world. I believe the best
+          code is the kind that helps people &mdash; and I chase that belief in everything I build.
+        </p>
+        <p>
+          I'm drawn to the intersection of <strong>design and engineering</strong> &mdash; where a
+          clean UI meets solid logic. Whether it's debugging a tricky algorithm or crafting an
+          intuitive interface, I enjoy every part of the process.
+        </p>
+        <div class="hl-box">
+          <strong>"I don't just write code &mdash; I build experiences that solve problems students actually face."</strong>
+          That's the ethos behind MockMate, my AI interview assistant designed to make interview
+          prep accessible and stress-free.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-label">Skills &amp; Expertise</div>
+    <h2>What I'm<br>good at.</h2>
+    <div class="skills-grid reveal">
+
+      <div class="sc">
+        <div class="sc-num">01</div>
+        <span class="sc-ico">&#x1F9E9;</span>
+        <div class="sc-name">Problem Solving</div>
+        <div class="sc-detail">Deconstructing complex challenges into clean, logical solutions. Loves algorithms, puzzles, and thinking from first principles.</div>
+        <div class="skill-bar"><div class="skill-fill"></div></div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-num">02</div>
+        <span class="sc-ico">&#x1F3A8;</span>
+        <div class="sc-name">Frontend Dev</div>
+        <div class="sc-detail">Crafting responsive, accessible and visually engaging web interfaces. Passionate about the craft of great UI/UX.</div>
+        <div class="skill-bar"><div class="skill-fill"></div></div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-num">03</div>
+        <span class="sc-ico">&#x1F91D;</span>
+        <div class="sc-name">Teamwork</div>
+        <div class="sc-detail">Collaborative by nature &mdash; thrives in team environments, values clear communication and shared ownership of goals.</div>
+        <div class="skill-bar"><div class="skill-fill"></div></div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-num">04</div>
+        <span class="sc-ico">&#x1F916;</span>
+        <div class="sc-name">AI Integration</div>
+        <div class="sc-detail">Hands-on experience building AI-powered tools that solve everyday student challenges, like MockMate.</div>
+        <div class="skill-bar"><div class="skill-fill"></div></div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-num">05</div>
+        <span class="sc-ico">&#x1F4A1;</span>
+        <div class="sc-name">Design Thinking</div>
+        <div class="sc-detail">DT-trained mindset: empathise &rarr; define &rarr; ideate &rarr; prototype &rarr; test. Applied to real product challenges.</div>
+        <div class="skill-bar"><div class="skill-fill"></div></div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-num">06</div>
+        <span class="sc-ico">&#x1F4D0;</span>
+        <div class="sc-name">HTML / CSS / JS</div>
+        <div class="sc-detail">Core web technologies &mdash; from semantic markup to responsive layouts and interactive JavaScript components.</div>
+        <div class="skill-bar"><div class="skill-fill"></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-label">Projects</div>
+    <h2>Things I've<br>shipped.</h2>
+
+    <div class="proj-card proj-card-featured reveal">
+      <div class="proj-header">
+        <div class="proj-badge">&#11088; Featured &middot; DT Project</div>
+        <div class="proj-icon">&#x1F3A4;</div>
+      </div>
+      <div class="mock-screen">
+        <div class="ml"><span class="mp">MockMate &rsaquo;</span><span class="mt">&nbsp;Welcome! Ready for your mock interview?</span></div>
+        <div class="ml"><span class="mp">You &rsaquo;</span><span class="mt">&nbsp;Yes! Let's do Data Structures.</span></div>
+        <div class="ml"><span class="mp">MockMate &rsaquo;</span><span class="mt">&nbsp;Q1: Explain the difference between a stack and a queue...<span class="mcursor"></span></span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tl">AI-Powered Interview Assistant for Students</div>
+        <div class="proj-name">MockMate &#x1F3A4;</div>
+        <p class="proj-desc">
+          MockMate is an AI interview assistant built with a <strong>Design Thinking</strong>
+          approach &mdash; designed to help students prepare for technical and HR interviews in a
+          stress-free, easy-to-use way. It simulates real interview scenarios and gives instant feedback.
+        </p>
+        <div class="proj-feats">
+          <div class="pf">AI-generated interview questions tailored by domain</div>
+          <div class="pf">Instant feedback and answer evaluation</div>
+          <div class="pf">Student-friendly, easy-to-use interface</div>
+          <div class="pf">Built using the Design Thinking (DT) methodology</div>
+        </div>
+        <div class="p-tags">
+          <span class="p-tag">AI</span>
+          <span class="p-tag">Design Thinking</span>
+          <span class="p-tag">HTML/CSS</span>
+          <span class="p-tag">JavaScript</span>
+          <span class="p-tag">Student-Focused</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <div class="proj-badge">In Progress</div>
+        <div class="proj-icon proj-icon-cyan">&#x1F4BB;</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tl">Frontend &middot; Personal</div>
+        <div class="proj-name">This Portfolio</div>
+        <p class="proj-desc">
+          A fully hand-crafted personal portfolio built with HTML, CSS and JavaScript.
+          Every pixel intentional &mdash; showcasing design sensibility, code skill, and personal identity.
+        </p>
+        <div class="p-tags">
+          <span class="p-tag">HTML5</span>
+          <span class="p-tag">CSS3</span>
+          <span class="p-tag">JavaScript</span>
+          <span class="p-tag">Animations</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-label">Get In Touch</div>
+    <div class="c-big">Let's build something<br><em>amazing together.</em></div>
+    <p class="c-sub">Whether it's a collaboration, an opportunity, or just a chat about tech &mdash; I'm always happy to connect!</p>
+    <div class="c-links reveal">
+
+      <a class="cl" href="mailto:pranikashree@gmail.com">
+        <div class="cl-icon">&#x2709;</div>
+        <div>
+          <div class="cl-type">Email</div>
+          <div class="cl-val">pranikashree@gmail.com</div>
+        </div>
+        <span class="cl-arr">&#x2192;</span>
+      </a>
+
+      <a class="cl" href="https://linkedin.com/in/pranikashree" target="_blank" rel="noopener noreferrer">
+        <div class="cl-icon">in</div>
+        <div>
+          <div class="cl-type">LinkedIn</div>
+          <div class="cl-val">linkedin.com/in/pranikashree</div>
+        </div>
+        <span class="cl-arr">&#x2192;</span>
+      </a>
+
+      <a class="cl" href="https://github.com/pranikashree" target="_blank" rel="noopener noreferrer">
+        <div class="cl-icon">gh</div>
+        <div>
+          <div class="cl-type">GitHub</div>
+          <div class="cl-val">github.com/pranikashree</div>
+        </div>
+        <span class="cl-arr">&#x2192;</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2024 <span>Pranika Shree .C</span> &middot; All rights reserved.</p>
+    <p>Built with <span>&hearts;</span> &amp; curiosity</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    var revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      revealObserver.observe(el);
+    });
+
+    // Skill bar animations
+    var skillObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var bars = entry.target.querySelectorAll('.skill-fill');
+          bars.forEach(function(bar, i) {
+            setTimeout(function() {
+              bar.classList.add('go');
+            }, i * 130);
+          });
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    var skillsGrid = document.querySelector('.skills-grid');
+    if (skillsGrid) {
+      skillObserver.observe(skillsGrid);
+    }
+  </script>
+
+</body>
+</html>
